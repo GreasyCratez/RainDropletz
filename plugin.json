@@ -1,0 +1,26 @@
+{
+  "name": "RainDropletz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "RnDz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "RainDropletz",
+  "knobs": [
+    { "parameter": 1, "label": "Time" },
+    { "parameter": 3, "label": "Feedback" },
+    { "parameter": 2, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 4, "label": "Control" },
+    { "parameter": 6, "label": "Algo" },
+    { "parameter": 11, "label": "Low Pass" }
+  ],
+  "file32": "VST/raindropletz-arm32.so",
+  "file64": "VST/raindropletz-arm64.so",
+  "description": "Hybrid delay, pitch-shifted delay and reverb with an analog-style dry path, lo-fi repeats past 700 ms, tap tempo, two feedback stages and true stereo, modelled on the Dreadbox Raindrops pedal. Adds dip switches and a circuit-bent BENT page.",
+  "license": "MIT"
+}
