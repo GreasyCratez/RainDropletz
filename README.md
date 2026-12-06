@@ -115,6 +115,13 @@ Put this folder in `<sdk>/plugins/` of Akai's MPC Plugin SDK. Then run `python t
 The kanji on the face use the Windows font Yu Gothic Bold when it is installed. On other systems the skin has no kanji.
 Release steps: [docs/RELEASING.md](docs/RELEASING.md).
 
+## Contact
+
+Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
+[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+All GreasyCratez plugins: [greasy.wtf/?Cratez](https://greasy.wtf/?Cratez).
+
 ## Licence
 
 MIT. Copyright (c) 2026 GreasyCratez. See [LICENSE](LICENSE).
