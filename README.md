@@ -106,6 +106,7 @@ From [tested.json](tested.json):
 | Version | Device | MPC OS | Date |
 |---|---|---|---|
 | 0.1.0 | MPC Key 61 (32-bit) | 3.10.1.12 | 2026-12-05 |
+| 0.1.1 | MPC Key 61 (32-bit) | 3.10.1.12 | 2026-12-06 |
 
 Not tested on a 64-bit MPC or on the MPC Sample.
 

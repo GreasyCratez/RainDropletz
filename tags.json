@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "raindropletz",
+  "kind": "effect",
+  "style": "delay",
+  "family": "Delay",
+  "tags": ["delay", "reverb", "pitch-shifter", "lo-fi", "pedal"],
+  "clap": ["audio-effect", "delay", "reverb", "pitch-shifter", "stereo"],
+  "vst3": "Fx|Delay|Reverb"
+}
