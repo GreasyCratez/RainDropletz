@@ -133,3 +133,4 @@ MIT. Copyright (c) 2026 GreasyCratez. See [LICENSE](LICENSE).
 ## Changes
 
 - 0.1.0 (2026-12-05): First release.
+- 0.1.1 (2026-12-06): level-matched against bypass (trims only: default LEVEL -1 dB; LEVEL set in Rising Mist, Cathedral Storm, Neon Rainwash, Bent: Flooded Basement, Bent: Broken Umbrella; Endless Cloudburst left as exempt); not installed.

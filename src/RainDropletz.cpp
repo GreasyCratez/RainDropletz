@@ -46,7 +46,7 @@ public:
     {
         using namespace mpc;
         auto pct = [&](const char* id, const char* name, float def) { addParam(floatParam(id, name, 0.0f, 100.0f, def, "%", 0)); };
-        addParam(floatParam("level", "Level", -24.0f, 6.0f, 0.0f, "dB", 1));
+        addParam(floatParam("level", "Level", -24.0f, 6.0f, -1.0f, "dB", 1));
         // the pedal face
         addParam(logParam("time", "Time", 50.0f, 1000.0f, 380.0f, "ms", 0));
         pct("mix", "Mix", 40.0f);
@@ -283,24 +283,24 @@ private:
         prog("Drizzle Ping Pong", { { kTime, 420 }, { kMix, 42 }, { kFeedback, 55 }, { kDipPingPong, 1 }, { kDipMiso, 1 }, { kLowPass, 72 } });
         // PITCH DELAY
         prog("Rising Mist", { { kAlgo, 1 }, { kTime, 480 }, { kMix, 45 }, { kFeedback, 35 }, { kControl, semis(12) }, { kPostFb, 45 },
-                              { kLowPass, 78 }, { kDipDiffuse, 1 } });
+                              { kLowPass, 78 }, { kDipDiffuse, 1 }, { kLevel, -17.0f } });
         prog("Fifth Drizzle", { { kAlgo, 1 }, { kTime, 360 }, { kMix, 40 }, { kFeedback, 30 }, { kControl, semis(7) }, { kPostFb, 30 },
                                 { kDipQuant, 1 } });
         prog("Sinking Drops", { { kAlgo, 1 }, { kTime, 300 }, { kMix, 45 }, { kFeedback, 25 }, { kControl, semis(-12) }, { kPostFb, 50 } });
         prog("Seasick Gutter", { { kAlgo, 1 }, { kTime, 220 }, { kMix, 50 }, { kFeedback, 55 }, { kControl, semis(-0.6f) }, { kPostFb, 40 } });
         // REVERB
-        prog("Cathedral Storm", { { kAlgo, 2 }, { kTime, 520 }, { kMix, 50 }, { kFeedback, 40 }, { kControl, 72 } });
+        prog("Cathedral Storm", { { kAlgo, 2 }, { kTime, 520 }, { kMix, 50 }, { kFeedback, 40 }, { kControl, 72 }, { kLevel, -7.0f } });
         prog("Neon Rainwash", { { kAlgo, 2 }, { kTime, 260 }, { kMix, 55 }, { kFeedback, 30 }, { kMode, 1 }, { kControl, 70 },
-                                { kDipDiffuse, 1 }, { kLowPass, 70 } });
+                                { kDipDiffuse, 1 }, { kLowPass, 70 }, { kLevel, -12.0f } });
         prog("Endless Cloudburst", { { kAlgo, 2 }, { kTime, 760 }, { kMix, 60 }, { kFeedback, 82 }, { kControl, 95 }, { kTails, 1 } });
         // BENT
         prog("Bent: Flooded Basement", { { kTime, 340 }, { kMix, 50 }, { kFeedback, 70 }, { kBend, 1 }, { kBFlood, 55 }, { kBPuddle, 40 },
-                                         { kBRam, 1 } });
+                                         { kBRam, 1 }, { kLevel, -13.0f } });
         prog("Bent: Leaky Gutter", { { kTime, 280 }, { kMix, 50 }, { kFeedback, 50 }, { kBend, 1 }, { kBDrip, 60 }, { kBSplash, 45 } });
         prog("Bent: Acid Rain", { { kAlgo, 1 }, { kTime, 400 }, { kMix, 50 }, { kFeedback, 40 }, { kControl, semis(7) }, { kPostFb, 30 },
                                   { kBend, 1 }, { kBStarve, 60 }, { kBTear, 40 }, { kBRam, 2 } });
         prog("Bent: Broken Umbrella", { { kAlgo, 2 }, { kTime, 600 }, { kMix, 55 }, { kFeedback, 55 }, { kBend, 1 }, { kBTear, 70 },
-                                        { kBDrip, 35 }, { kBStarve, 30 } });
+                                        { kBDrip, 35 }, { kBStarve, 30 }, { kLevel, -5.0f } });
     }
 
     std::unique_ptr<rd::Engine> engine_;
