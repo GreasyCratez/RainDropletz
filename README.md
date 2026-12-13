@@ -137,3 +137,4 @@ MIT. Copyright (c) 2026 GreasyCratez. See [LICENSE](LICENSE).
 
 - 0.1.0 (2026-12-05): First release.
 - 0.1.1 (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (default LEVEL -1 dB; LEVEL set in Rising Mist, Cathedral Storm, Neon Rainwash, Bent: Flooded Basement, Bent: Broken Umbrella; Endless Cloudburst left as exempt).
+- 0.1.2 (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.

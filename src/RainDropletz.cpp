@@ -20,12 +20,13 @@
 //   Dip switches                   RainDropletz's own: the real pedal has none (DIPS tab)
 //   BENT                           eight appended parameters, inert while Bend is down (BENT tab)
 //
-// Threads: no host calls, no threads, and the plugin never writes its own parameters. prepare() and
+// Threads: no host calls (except one short report after a preset pick, gc_preset_report.h), no threads, and the plugin never writes its own parameters. prepare() and
 // reset() only raise flags; the engine is prepared on the audio thread. The CONTROL memory lives in atomics.
 //
 // MIDI: the MPC gives effects no MIDI, so there is none.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "rd_engine.h"
 #include "rd_params.h"
 
@@ -252,7 +253,7 @@ private:
         i.name = "RainDropletz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('R', 'n', 'D', 'z');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1020;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -318,4 +319,4 @@ private:
 
 constexpr float RainDropletz::kCtlDefault[3][2];
 
-MPC_PLUGIN_ENTRY(RainDropletz)
+GC_PLUGIN_ENTRY(RainDropletz)
