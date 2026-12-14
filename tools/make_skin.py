@@ -36,7 +36,6 @@ import bent_spec   # noqa: E402
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")
 FONT_MED = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")
 FONT_MONT = os.path.join(HERE, "fonts", "Montserrat-VF.ttf")
-FONT_SIG = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")
 FONT_KANJI = r"C:\Windows\Fonts\YuGothB.ttc"     # baked into the PNG only (like bent_board's Arial Black)
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -113,6 +112,31 @@ def argb(rgb, a=255):
 
 def mix(c1, c2, t):
     return tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3))
+
+
+def crate_mark(im, x, y, s, col, a=255):
+    """Our mark's record crate, filled: two sleeves standing in a slatted crate with a hand hole. Top left at x, y; it
+    is 32 x 30 units of s pixels. Drawn at 4 x into a mask and laid on im (RGB or RGBA) in col."""
+    k = 4
+    u = s * k
+    w, h = int(32 * u) + k, int(30 * u) + k
+    m = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(m)
+    md.rectangle([6 * u, 0, 26 * u, 6 * u], fill=255)                                     # the sleeves
+    md.rectangle([2 * u, 4 * u, 30 * u, 10 * u], fill=255)
+    md.rectangle([0, 9 * u, 32 * u, 30 * u], fill=255)                                     # the crate
+    for j in range(3):
+        md.rectangle([3 * u, (13 + j * 6) * u, 29 * u, (14.5 + j * 6) * u], fill=0)         # slats
+    md.rounded_rectangle([11 * u, 11 * u, 21 * u, 14 * u], radius=u, fill=0)              # hand hole
+    m = m.resize((max(1, w // k), max(1, h // k)), Image.LANCZOS)
+    m = m.point(lambda v: v * a // 255)
+    pos = (int(round(x)), int(round(y)))
+    if im.mode == "RGBA":
+        lay = Image.new("RGBA", m.size, tuple(col[:3]) + (0,))
+        lay.putalpha(m)
+        im.alpha_composite(lay, pos)
+    else:
+        im.paste(tuple(col[:3]), pos + (pos[0] + m.width, pos[1] + m.height), m)
 
 
 def tracked(d, xy, text, fnt, fill, track=1.5, anchor="mm"):
@@ -461,9 +485,14 @@ def face_art():
     rip.putalpha(ImageChops.multiply(rip.getchannel("A"), keep))
     lyr.alpha_composite(rip)
     d = ImageDraw.Draw(lyr)
-    # the name: our signature where the maker's logo sits, then RAIN / DROPLETZ, chunky and pink
-    sig = font(FONT_SIG, 26)
-    d.text((462, 86), "GreasyCratez", font=sig, fill=rgba(PINK), anchor="mm")
+    # the name: our mark where the maker's logo sits (the crate and GREASYCRATEZ), then RAIN / DROPLETZ, chunky and pink
+    mf = font(FONT_MONT, 14, "Bold")
+    word = "GREASYCRATEZ"
+    tw = sum(d.textlength(ch, font=mf) for ch in word) + 1.6 * (len(word) - 1)
+    cs = 0.56                                                       # the crate: 18 x 17 px
+    x0 = 462 - (32 * cs + 8 + tw) / 2
+    crate_mark(lyr, x0, 86 - 15 * cs - 1, cs, PINK)
+    tracked(d, (x0 + 32 * cs + 8 + tw / 2, 87), word, mf, rgba(PINK), track=1.6)
     f1 = font(FONT_MONT, 60, "Black")
     f2 = font(FONT_MONT, 42, "Black")
     tracked(d, (462, 130), "RAIN", f1, rgba(PINK), track=5)
