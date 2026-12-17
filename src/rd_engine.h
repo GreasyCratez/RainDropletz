@@ -250,7 +250,7 @@ public:
     {
         clearAudio();
         primed_ = false;
-        inG_ = wetG_ = dryG_ = levG_ = 0.0f;
+        inG_ = wetG_ = dryG_ = levG_ = levDryG_ = 0.0f;
         ctr_ = 0;
         lfoPhase_ = 0.0f;
         cleared_ = true;
@@ -346,7 +346,9 @@ private:
         dryT_ = s.on ? (s.killDry ? 0.0f : dryMix) : 1.0f;
         wetT_ = (s.on || s.tails) ? wetMix : 0.0f;
         levT_ = std::pow(10.0f, clampf(s.levelDb, -60.0f, 12.0f) / 20.0f);
-        if (!primed_) { inG_ = inT_; dryG_ = dryT_; wetG_ = wetT_; levG_ = levT_; primed_ = true; }
+        // Bypass is transparent: with the pedal off the dry path skips Level (unity); the wet tail keeps it.
+        levDryT_ = s.on ? levT_ : 1.0f;
+        if (!primed_) { inG_ = inT_; dryG_ = dryT_; wetG_ = wetT_; levG_ = levT_; levDryG_ = levDryT_; primed_ = true; }
 
         if (s.on || s.tails) cleared_ = false;
         else if (!cleared_ && wetG_ < 1e-5f)   // bypassed without tails and faded out: forget the repeats
@@ -414,6 +416,7 @@ private:
         dryG_ += (dryT_ - dryG_) * gk_;
         wetG_ += (wetT_ - wetG_) * gk_;
         levG_ += (levT_ - levG_) * gk_;
+        levDryG_ += (levDryT_ - levDryG_) * gk_;
         curT_[0] += (tgtT_[0] - curT_[0]) * tk_;
         curT_[1] += (tgtT_[1] - curT_[1]) * tk_;
 
@@ -521,8 +524,8 @@ private:
             capW_ = (capW_ + 1) & kCapMask;
         }
 
-        ol = (dry[0] * dryG_ + wet[0] * wetG_) * levG_;
-        orr = (dry[1] * dryG_ + wet[1] * wetG_) * levG_;
+        ol = dry[0] * dryG_ * levDryG_ + wet[0] * wetG_ * levG_;
+        orr = dry[1] * dryG_ * levDryG_ + wet[1] * wetG_ * levG_;
         w_ = (w_ + 1) & kDelayMask;
     }
 
@@ -538,7 +541,7 @@ private:
     bool primed_ = false, cleared_ = true;
     float tk_ = 0, gk_ = 0, fk_ = 0, dcR_ = 0.999f;
     float curT_[2] = { 0, 0 }, tgtT_[2] = { 0, 0 };
-    float inG_ = 0, wetG_ = 0, dryG_ = 0, levG_ = 0, inT_ = 0, wetT_ = 0, dryT_ = 0, levT_ = 1;
+    float inG_ = 0, wetG_ = 0, dryG_ = 0, levG_ = 0, inT_ = 0, wetT_ = 0, dryT_ = 0, levT_ = 1, levDryG_ = 0, levDryT_ = 1;
     float lofi_ = 0, chipA_ = 1, userA_ = 1, crush_ = 0;
     bool userBypass_ = true;
     int holdN_ = 1, holdCnt_[2] = { 0, 0 };

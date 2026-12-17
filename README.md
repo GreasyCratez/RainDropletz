@@ -7,6 +7,8 @@ delay, and delay with reverb.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
+**Status:** 0.1.4 (2026-12-16): bypass is transparent: with On off the dry path no longer goes through Level (it was dropping the dry by the program Level, -5..-17 dB); the wet tail keeps Level. Tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-17.
+
 ## Requirements
 
 - MPC OS 3.10.1 or later.
@@ -138,3 +140,5 @@ MIT. Copyright (c) 2026 GreasyCratez. See [LICENSE](LICENSE).
 - 0.1.0 (2026-12-05): First release.
 - 0.1.1 (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (default LEVEL -1 dB; LEVEL set in Rising Mist, Cathedral Storm, Neon Rainwash, Bent: Flooded Basement, Bent: Broken Umbrella; Endless Cloudburst left as exempt).
 - 0.1.2 (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
+- 0.1.3 (2026-12-14): the Greasy.wtf mark replaces the old logo on the panel. Sound and parameters unchanged.
+- 0.1.4 (2026-12-16): bypass is transparent: with On off the dry path no longer goes through Level; the wet tail keeps Level.
