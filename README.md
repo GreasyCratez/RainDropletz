@@ -7,7 +7,9 @@ delay, and delay with reverb.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status:** 0.1.4 (2026-12-16): bypass is transparent: with On off the dry path no longer goes through Level (it was dropping the dry by the program Level, -5..-17 dB); the wet tail keeps Level. Tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-17.
+**Status:** 0.2.0 (2026-12-18): a new 3D pedal skin; sound and parameters unchanged. The new skin was tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19.
+
+0.1.4 (2026-12-16): bypass is transparent: with On off the dry path no longer goes through Level (it was dropping the dry by the program Level, -5..-17 dB); the wet tail keeps Level. Tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-17.
 
 ## Requirements
 
@@ -109,13 +111,15 @@ From [tested.json](tested.json):
 |---|---|---|---|
 | 0.1.0 | MPC Key 61 (32-bit) | 3.10.1.12 | 2026-12-05 |
 | 0.1.1 | MPC Key 61 (32-bit) | 3.10.1.12 | 2026-12-06 |
+| 0.2.0 | MPC Key 61 (32-bit) | 3.11.0.12 | 2026-12-19 |
 
 Not tested on a 64-bit MPC or on the MPC Sample.
 
 ## Build from source
 
 Put this folder in `<sdk>/plugins/` of Akai's MPC Plugin SDK. Then run `python tools/build_all.py` (Python with Pillow).
-The kanji on the face use the Windows font Yu Gothic Bold when it is installed. On other systems the skin has no kanji.
+The 3D pedal is baked and checked in under `tools/chassis/`, so the build does not need Blender; see
+[docs/DESIGN.md](docs/DESIGN.md) to bake it again.
 Release steps: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Contact
@@ -142,3 +146,4 @@ MIT. Copyright (c) 2026 GreasyCratez. See [LICENSE](LICENSE).
 - 0.1.2 (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - 0.1.3 (2026-12-14): the Greasy.wtf mark replaces the old logo on the panel. Sound and parameters unchanged.
 - 0.1.4 (2026-12-16): bypass is transparent: with On off the dry path no longer goes through Level; the wet tail keeps Level.
+- 0.2.0 (2026-12-18): skin only: the pedal as a 3D object on a butcher-block desk, with the SHIFT deck beside it. No parameter, Q-Link or sound change.

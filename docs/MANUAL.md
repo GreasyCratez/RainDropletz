@@ -1,7 +1,7 @@
 # RainDropletz manual
 
 RainDropletz is a stereo insert effect for standalone Akai MPCs. It is a Raindrops-style hybrid delay with three
-algorithms: modulated delay, pitch-shifted delay, and delay with reverb. This manual is for version 0.1.0.
+algorithms: modulated delay, pitch-shifted delay, and delay with reverb. This manual is for version 0.2.0.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
